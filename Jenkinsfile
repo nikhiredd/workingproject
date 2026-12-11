@@ -2,10 +2,21 @@
 pipeline {
     agent any
 
+    environment {
+        PATH = "/opt/homebrew/bin:${env.PATH}"
+    }
+
     stages {
         stage('Checkout') {
             steps {
                 echo 'Source code checked out from GitHub'
+            }
+        }
+
+        stage('Check Environment') {
+            steps {
+                sh 'node -v'
+                sh 'npm -v'
             }
         }
 
@@ -34,3 +45,7 @@ pipeline {
         }
     }
 }
+
+
+
+        
